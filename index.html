@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Mittapalli</title>
+    <meta name="description" content="Rohit Mittapalli manages a security team. Previously built data infrastructure at Applied Intuition. Georgia Tech '21.">
+    <meta name="author" content="Rohit Mittapalli">
+    <meta name="theme-color" content="#fef7f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1410" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://rohitmittapalli.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rohit Mittapalli">
+    <meta property="og:description" content="Managing a security team.">
+    <meta property="og:url" content="https://rohitmittapalli.com/">
+    <meta property="og:image" content="https://rohitmittapalli.com/rohit.jpeg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Rohit Mittapalli">
+    <meta name="twitter:description" content="Managing a security team.">
+    <meta name="twitter:image" content="https://rohitmittapalli.com/rohit.jpeg">
+
+    <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        // Apply a saved theme before first paint so there's no flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch {}
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rohit Mittapalli",
+        "url": "https://rohitmittapalli.com/",
+        "image": "https://rohitmittapalli.com/rohit.jpeg",
+        "jobTitle": "Engineering Manager, Security",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology" },
+        "sameAs": [
+            "https://github.com/rohitmittapalli",
+            "https://www.linkedin.com/in/rohitmittapalli",
+            "https://scholar.google.com/citations?hl=en&user=zw9i5GwAAAAJ"
+        ]
+    }
+    </script>
+    <style>
+        @font-face {
+            font-family: 'Geist Mono';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('fonts/geist-mono-latin.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Instrument Serif';
+            font-style: normal;
+            font-weight: 400;
+            font-display: block;
+            src: url('fonts/instrument-serif-latin.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Instrument Serif';
+            font-style: italic;
+            font-weight: 400;
+            font-display: block;
+            src: url('fonts/instrument-serif-italic-latin.woff2') format('woff2');
+        }
+
+        :root {
+            --bg: #fef7f0;
+            --bg-subtle: #fdf2e9;
+            --text: #3d2c1e;
+            --text-secondary: #8b7355;
+            --accent: #c2410c;
+            --accent-soft: #ea580c;
+            --border: #e7d5c4;
+            --hover: #9a3412;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1410;
+                --bg-subtle: #221a13;
+                --text: #f0e6da;
+                --text-secondary: #a8927c;
+                --accent: #f97316;
+                --accent-soft: #fb923c;
+                --border: #3a2c20;
+                --hover: #fdba74;
+            }
+        }
+
+        :root[data-theme="light"] {
+            --bg: #fef7f0;
+            --bg-subtle: #fdf2e9;
+            --text: #3d2c1e;
+            --text-secondary: #8b7355;
+            --accent: #c2410c;
+            --accent-soft: #ea580c;
+            --border: #e7d5c4;
+            --hover: #9a3412;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #1a1410;
+            --bg-subtle: #221a13;
+            --text: #f0e6da;
+            --text-secondary: #a8927c;
+            --accent: #f97316;
+            --accent-soft: #fb923c;
+            --border: #3a2c20;
+            --hover: #fdba74;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 17px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Geist Mono', ui-monospace, monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .wrapper {
+            display: grid;
+            grid-template-columns: 1fr min(640px, 100%) 1fr;
+            min-height: 100vh;
+        }
+
+        .wrapper > * {
+            grid-column: 2;
+        }
+
+        main {
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 24px 32px;
+            align-content: center;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 48px 20px;
+                gap: 32px;
+            }
+            html {
+                font-size: 15px;
+            }
+        }
+
+        /* Header spans full width */
+        header {
+            grid-column: 1 / -1;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--text), var(--accent), var(--accent-soft), var(--text));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Fallback: if background-clip:text is unsupported, keep the name visible */
+        @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+            h1 {
+                background: none;
+                -webkit-text-fill-color: currentColor;
+                color: var(--accent);
+            }
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .tagline a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        /* Row layout */
+        .row {
+            display: contents;
+        }
+
+        .row-label {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--accent);
+            padding-top: 2px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .row:nth-child(2) .row-label,
+        .row:nth-child(2) .row-content { animation-delay: 0.1s; }
+        .row:nth-child(3) .row-label,
+        .row:nth-child(3) .row-content { animation-delay: 0.15s; }
+        .row:nth-child(4) .row-label,
+        .row:nth-child(4) .row-content { animation-delay: 0.2s; }
+
+        .row-content {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .row-content a {
+            color: var(--text);
+            text-decoration: none;
+            background: linear-gradient(var(--accent), var(--accent)) no-repeat right bottom / 0 1px;
+            transition: background-size 0.3s ease;
+            padding-bottom: 1px;
+        }
+
+        .row-content a:hover {
+            background-size: 100% 1px;
+            background-position: left bottom;
+        }
+
+        @media (max-width: 640px) {
+            .row {
+                display: block;
+            }
+            .row-label {
+                margin-bottom: 8px;
+            }
+        }
+
+        /* Streaming bio */
+        .tok {
+            opacity: 0;
+            transition: opacity 0.2s ease, color 0.4s ease;
+        }
+
+        .tok.on {
+            opacity: 1;
+        }
+
+        .tok.fresh {
+            color: var(--accent);
+            transition: none;
+        }
+
+        .meter {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 2px 0;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+            transition: color 0.2s ease;
+        }
+
+        .meter:hover {
+            color: var(--text);
+        }
+
+        .meter-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .meter.streaming .meter-dot {
+            animation: pulse 0.6s ease-in-out infinite alternate;
+        }
+
+        .meter:not(.streaming) .meter-text::after {
+            content: ' · replay ↻';
+            color: var(--accent);
+        }
+
+        @keyframes pulse {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0.3; transform: scale(0.7); }
+        }
+
+        /* Experience */
+        .experience {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .role {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4px 16px;
+        }
+
+        .role-company {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .role-company a {
+            color: var(--text);
+            text-decoration: none;
+            background: linear-gradient(var(--accent), var(--accent)) no-repeat right bottom / 0 1px;
+            transition: background-size 0.3s ease;
+            padding-bottom: 1px;
+        }
+
+        .role-company a:hover {
+            background-size: 100% 1px;
+            background-position: left bottom;
+        }
+
+        .role-date {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        .role-desc {
+            grid-column: 1 / -1;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Links */
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+        }
+
+        [data-clipboard] {
+            cursor: pointer;
+        }
+
+        .links a {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .links a:hover {
+            color: var(--text);
+        }
+
+        .links a::after {
+            content: ' ↗';
+            color: var(--accent);
+            font-size: 0.7em;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+        }
+
+        .links a:hover::after {
+            transform: translate(2px, -2px);
+        }
+
+        /* Footer */
+        footer {
+            grid-column: 1 / -1;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.3s forwards;
+        }
+
+        .theme-toggle {
+            color: var(--text-secondary);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--text);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--text);
+            color: var(--bg);
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        a:focus-visible,
+        .theme-toggle:focus-visible,
+        .meter:focus-visible,
+        .links a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+            color: var(--text);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            header,
+            .row-label,
+            .row-content,
+            footer {
+                opacity: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <main>
+            <header>
+                <h1>Rohit Mittapalli</h1>
+                <p class="tagline">Engineering manager, security</p>
+            </header>
+
+            <div class="row">
+                <div class="row-label">About</div>
+                <div class="row-content">
+                    <p id="bio">I manage a security team. Previously built data infrastructure at <a href="https://www.appliedintuition.com" target="_blank" rel="noopener">Applied Intuition</a>. Georgia Tech '21. Also a pilot (PPL '24). Currently in NYC.</p>
+                    <button class="meter" id="meter" type="button" aria-label="Replay bio generation" hidden>
+                        <span class="meter-dot" aria-hidden="true"></span>
+                        <span class="meter-text" id="meter-text"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="row-label">Experience</div>
+                <div class="row-content">
+                    <div class="experience">
+                        <div class="role">
+                            <span class="role-company"><a href="https://flintk12.com" target="_blank" rel="noopener">Flint</a> · Advisor</span>
+                            <span class="role-date">May 2024 –</span>
+                            <span class="role-desc">Personalized learning for schools</span>
+                        </div>
+                        <div class="role">
+                            <span class="role-company"><a href="https://www.appliedintuition.com" target="_blank" rel="noopener">Applied Intuition</a></span>
+                            <span class="role-date">Jun 2021 – Jan 2024</span>
+                            <span class="role-desc">Data infrastructure, Spark, Hudi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="row-label">Links</div>
+                <div class="row-content">
+                    <div class="links">
+                        <a data-clipboard="rohit.mittapalli@gmail.com" role="button" tabindex="0" aria-label="Copy email address to clipboard">Email</a>
+                        <a href="https://github.com/rohitmittapalli" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://scholar.google.com/citations?hl=en&user=zw9i5GwAAAAJ" target="_blank" rel="noopener">Scholar</a>
+                        <a href="https://www.linkedin.com/in/rohitmittapalli" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <span>December 2026</span>
+                <button class="theme-toggle" aria-label="Toggle color theme">Toggle theme</button>
+            </footer>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const toggle = document.querySelector('.theme-toggle');
+        const root = document.documentElement;
+
+        const systemPrefersDark = () =>
+            window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+
+        const themeColor = document.querySelector('meta[name="theme-color"]:not([media])')
+            || (() => {
+                const m = document.createElement('meta');
+                m.setAttribute('name', 'theme-color');
+                document.head.appendChild(m);
+                return m;
+            })();
+
+        const isDark = () => {
+            const explicit = root.getAttribute('data-theme');
+            return explicit ? explicit === 'dark' : systemPrefersDark();
+        };
+
+        const syncThemeColor = () =>
+            themeColor.setAttribute('content', isDark() ? '#1a1410' : '#fef7f0');
+
+        const setTheme = (dark) => {
+            root.setAttribute('data-theme', dark ? 'dark' : 'light');
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+            syncThemeColor();
+        };
+
+        // No saved choice: follow the system setting
+        syncThemeColor();
+        window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', syncThemeColor);
+
+        toggle.addEventListener('click', () => setTheme(!isDark()));
+
+        const toast = document.getElementById('toast');
+        let toastTimer;
+
+        const showToast = (message) => {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+        };
+
+        const copyClipboard = async (el) => {
+            const text = el.dataset.clipboard;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`Copied ${text}`);
+            } catch {
+                showToast(text);
+            }
+        };
+
+        document.querySelectorAll('[data-clipboard]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                copyClipboard(el);
+            });
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    copyClipboard(el);
+                }
+            });
+        });
+
+        // Stream the bio in token by token, like a model decoding it
+        const bio = document.getElementById('bio');
+        const meter = document.getElementById('meter');
+        const meterText = document.getElementById('meter-text');
+        const tokens = [];
+
+        // Rough BPE-ish split: leading space + up to 6 letters, short digit runs, or one symbol
+        const tokenize = (node) => {
+            for (const child of [...node.childNodes]) {
+                if (child.nodeType !== Node.TEXT_NODE) {
+                    tokenize(child);
+                    continue;
+                }
+                const parts = child.textContent.match(/\s*(?:[A-Za-z]{1,6}|\d{1,3}|[^\sA-Za-z\d])|\s+$/g) || [];
+                const frag = document.createDocumentFragment();
+                for (const part of parts) {
+                    const span = document.createElement('span');
+                    span.className = 'tok';
+                    span.textContent = part;
+                    frag.appendChild(span);
+                    tokens.push(span);
+                }
+                child.replaceWith(frag);
+            }
+        };
+
+        let run = 0;
+
+        const stream = (tps = 90 + Math.random() * 50) => {
+            const id = ++run;
+            const ttft = Math.round(25 + Math.random() * 35);
+            const start = performance.now();
+            let first = null;
+            let i = 0;
+
+            tokens.forEach(t => t.classList.remove('on', 'fresh'));
+            meter.hidden = false;
+            meter.classList.add('streaming');
+            meterText.textContent = 'prefill…';
+
+            const tick = (now) => {
+                if (id !== run) return;
+                if (now - start < ttft) return requestAnimationFrame(tick);
+                first ??= now;
+
+                const elapsed = (now - first) / 1000;
+                const target = Math.min(tokens.length, Math.floor(elapsed * tps) + 1);
+                while (i < target) {
+                    const t = tokens[i++];
+                    t.classList.add('on', 'fresh');
+                    setTimeout(() => t.classList.remove('fresh'), 60);
+                }
+
+                const rate = elapsed > 0.05 ? i / elapsed : tps;
+                if (i < tokens.length) {
+                    meterText.textContent = `${i} tok · ${Math.round(rate)} tok/s`;
+                    requestAnimationFrame(tick);
+                } else {
+                    meter.classList.remove('streaming');
+                    meterText.textContent = `${tokens.length} tok · ${Math.round(Math.min(rate, tps))} tok/s · TTFT ${ttft}ms`;
+                }
+            };
+            requestAnimationFrame(tick);
+        };
+
+        if (bio && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            tokenize(bio);
+            setTimeout(() => stream(), 300);
+            meter.addEventListener('click', () => stream());
+        }
+    </script>
+</body>
+</html>
